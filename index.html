@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>울산 경상도 제사 가이드</title>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --red:      #8B1A1A;
+      --red2:     #A52020;
+      --red-pale: #FDF2F2;
+      --text:     #1C1C1E;
+      --text2:    #6C6C70;
+      --border:   #E5E5EA;
+      --bg:       #F2F2F7;
+      --white:    #FFFFFF;
+      --green:    #2E9E4F;
+      --tab-h:    68px;
+      --head-h:   58px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo',
+                   'Noto Sans KR', 'Malgun Gothic', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      max-width: 430px;
+      margin: 0 auto;
+      min-height: 100vh;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    /* ── HEADER ── */
+    .app-header {
+      height: var(--head-h);
+      background: var(--red);
+      display: flex;
+      align-items: center;
+      padding: 0 18px;
+      position: sticky;
+      top: 0;
+      z-index: 300;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.25);
+    }
+    .app-header h1 { font-size: 19px; font-weight: 800; color: #fff; letter-spacing: -0.3px; }
+    .app-header p  { font-size: 11px; color: rgba(255,255,255,0.72); margin-top: 2px; }
+
+    /* ── TAB BAR ── */
+    .tab-bar {
+      position: fixed;
+      bottom: 0;
+      left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 430px;
+      height: var(--tab-h);
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      z-index: 300;
+    }
+    .tab {
+      flex: 1;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      padding-bottom: 6px;
+      border: none; background: none;
+      transition: opacity 0.12s;
+    }
+    .tab:active { opacity: 0.55; }
+    .tab-icon  { font-size: 26px; line-height: 1; }
+    .tab-label { font-size: 10px; font-weight: 600; color: var(--text2); }
+    .tab.active .tab-label { color: var(--red); font-weight: 800; }
+
+    /* ── SECTIONS ── */
+    .section {
+      display: none;
+      padding: 16px 15px calc(var(--tab-h) + 24px);
+      animation: fadeIn 0.18s ease;
+    }
+    .section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .sec-head { margin-bottom: 16px; }
+    .sec-head h2 { font-size: 25px; font-weight: 800; letter-spacing: -0.5px; }
+    .sec-head p  { font-size: 13px; color: var(--text2); margin-top: 4px; line-height: 1.45; }
+
+
+    /* ═══════════════════════════════════════
+       SECTION 1 · 제사상 배치도
+    ═══════════════════════════════════════ */
+
+    .compass-row {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 6px; padding: 0 2px;
+    }
+    .compass-pill {
+      font-size: 11px; color: var(--text2);
+      background: var(--white);
+      border: 1px solid var(--border);
+      padding: 3px 10px; border-radius: 20px;
+    }
+    .compass-mid { font-size: 11px; color: var(--text2); }
+
+    .altar-bar {
+      background: var(--red);
+      color: #fff;
+      text-align: center;
+      padding: 10px;
+      border-radius: 10px 10px 0 0;
+      font-size: 14px; font-weight: 700; letter-spacing: 2px;
+    }
+    .table-body {
+      background: var(--white);
+      border: 2px solid var(--red);
+      border-top: none;
+      border-radius: 0 0 10px 10px;
+      padding: 12px 10px;
+    }
+    .table-row-wrap { margin-bottom: 10px; }
+    .table-row-wrap:last-child { margin-bottom: 0; }
+
+    .row-badge {
+      display: inline-block;
+      font-size: 10px; font-weight: 700; color: var(--text2);
+      background: var(--bg);
+      padding: 2px 8px; border-radius: 10px;
+      margin-bottom: 5px;
+    }
+    .food-row {
+      display: flex; gap: 5px; justify-content: center;
+    }
+    /* 8개 이상 과일처럼 많을 때 2줄 wrap */
+    .food-row.multi {
+      flex-wrap: wrap;
+    }
+    .food-row.multi .food-btn {
+      flex-basis: calc(25% - 4px);
+      max-width: none;
+    }
+    .food-btn {
+      flex: 1; max-width: 70px; min-width: 44px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 3px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.14s;
+      -webkit-user-select: none; user-select: none;
+    }
+    .food-btn:active  { transform: scale(0.91); }
+    .food-btn.lit     { background: var(--red); border-color: var(--red); }
+    .food-btn.lit .f-name { color: #fff; }
+    .food-btn.special { border-color: var(--red); background: #FFF5F5; }
+
+    .f-emoji { font-size: 20px; display: block; line-height: 1.3; }
+    .f-name  { font-size: 10px; font-weight: 700; color: var(--text); margin-top: 2px;
+               line-height: 1.2; word-break: keep-all; }
+
+    .person-bar {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      text-align: center;
+      padding: 8px;
+      border-radius: 8px;
+      font-size: 12px; color: var(--text2);
+      margin-top: 6px;
+    }
+
+    /* Food Popup */
+    .food-popup {
+      background: var(--white);
+      border: 2px solid var(--red);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-top: 12px;
+      display: none;
+    }
+    .food-popup.show { display: block; animation: slideUp 0.18s ease; }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fp-tag  { font-size: 11px; font-weight: 800; color: var(--red);
+               background: var(--red-pale); padding: 3px 9px;
+               border-radius: 20px; display: inline-block; margin-bottom: 7px; }
+    .fp-name { font-size: 19px; font-weight: 800; margin-bottom: 6px; }
+    .fp-desc { font-size: 14px; line-height: 1.68; color: var(--text); }
+
+    /* Rules */
+    .rules-wrap   { margin-top: 20px; }
+    .rules-title  { font-size: 15px; font-weight: 800;
+                    padding-left: 10px; border-left: 3px solid var(--red);
+                    margin-bottom: 10px; }
+    .rule-box     { background: var(--white); border-radius: 10px;
+                    padding: 12px 14px; margin-bottom: 8px;
+                    border: 1px solid var(--border); }
+    .rule-box.hl  { border-left: 3px solid var(--red); background: #FFF8F8; }
+    .rule-box h4  { font-size: 13px; font-weight: 800; color: var(--red); margin-bottom: 4px; }
+    .rule-box p   { font-size: 13px; color: var(--text); line-height: 1.58; }
+
+
+    /* ═══════════════════════════════════════
+       SECTION 2 · 제사 순서
+    ═══════════════════════════════════════ */
+
+    .prog-bar-card {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 13px 15px;
+      margin-bottom: 16px;
+      display: flex; align-items: center; gap: 10px;
+      border: 1px solid var(--border);
+    }
+    .prog-count { font-size: 15px; font-weight: 800; color: var(--red); white-space: nowrap; }
+    .prog-bg    { flex: 1; height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+    .prog-fill  { height: 100%; background: var(--red); border-radius: 3px;
+                  transition: width 0.35s cubic-bezier(.4,0,.2,1); width: 0%; }
+    .reset-btn  { font-size: 12px; color: var(--text2);
+                  background: var(--bg); border: 1px solid var(--border);
+                  border-radius: 8px; padding: 5px 10px; cursor: pointer; white-space: nowrap; }
+
+    .done-banner {
+      background: #F0FAF2;
+      border: 1.5px solid var(--green);
+      border-radius: 12px;
+      padding: 15px; text-align: center;
+      margin-bottom: 16px; display: none;
+    }
+    .done-banner.show { display: block; animation: fadeIn 0.3s ease; }
+    .done-banner h3   { font-size: 18px; color: #1B6B31; }
+    .done-banner p    { font-size: 13px; color: #27904A; margin-top: 4px; }
+
+    .step-list { display: flex; flex-direction: column; gap: 8px; }
+
+    .step-card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      overflow: hidden;
+      transition: border-color 0.18s;
+    }
+    .step-card.done     { background: #FAFAFA; border-color: #B8E4C0; }
+    .step-card.expanded { border-color: var(--red); }
+
+    .step-head {
+      display: flex; align-items: center; gap: 12px;
+      padding: 14px 14px;
+      cursor: pointer;
+    }
+    .step-num {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--red-pale);
+      border: 2px solid var(--red);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 800; color: var(--red);
+      flex-shrink: 0; transition: all 0.2s;
+    }
+    .step-card.done .step-num {
+      background: var(--green); border-color: var(--green);
+      color: #fff; font-size: 17px;
+    }
+    .step-texts { flex: 1; min-width: 0; }
+    .step-ko  { font-size: 17px; font-weight: 700; line-height: 1.2; }
+    .step-card.done .step-ko { color: var(--text2); text-decoration: line-through; }
+    .step-sub { font-size: 11px; color: var(--text2); margin-top: 2px; }
+    .step-arrow { font-size: 16px; color: var(--text2); transition: transform 0.2s; }
+    .step-card.expanded .step-arrow { transform: rotate(180deg); }
+
+    .step-body {
+      display: none;
+      padding: 0 14px 14px;
+      border-top: 1px solid var(--border);
+    }
+    .step-card.expanded .step-body { display: block; }
+
+    .step-desc { font-size: 14px; color: var(--text); line-height: 1.68; padding: 12px 0 10px; }
+    .how-box { background: var(--red-pale); border-radius: 9px; padding: 11px 13px; }
+    .how-box strong { font-size: 12px; font-weight: 800; color: var(--red);
+                      display: block; margin-bottom: 5px; letter-spacing: 0.5px; }
+    .how-box p { font-size: 13px; color: var(--text); line-height: 1.7; }
+
+    .done-btn {
+      margin-top: 12px; width: 100%;
+      background: var(--red); color: #fff;
+      border: none; border-radius: 10px;
+      padding: 12px; font-size: 15px; font-weight: 700;
+      cursor: pointer; transition: opacity 0.13s;
+    }
+    .done-btn:active { opacity: 0.75; }
+    .step-card.done .done-btn {
+      background: var(--bg); color: var(--text2);
+      border: 1px solid var(--border);
+    }
+
+
+    /* ═══════════════════════════════════════
+       SECTION 3 · 지방 쓰는 법
+    ═══════════════════════════════════════ */
+
+    .rel-tabs {
+      display: flex; gap: 6px; flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .rel-tab {
+      padding: 7px 14px;
+      border-radius: 20px;
+      border: 1.5px solid var(--border);
+      font-size: 13px; font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s;
+      background: var(--white); color: var(--text);
+    }
+    .rel-tab.active { background: var(--red); border-color: var(--red); color: #fff; }
+
+    .jib-content { display: none; }
+    .jib-content.active { display: block; }
+
+    .jib-card {
+      background: var(--white);
+      border-radius: 13px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .jib-card h3     { font-size: 18px; font-weight: 800; }
+    .jib-subtitle    { font-size: 12px; color: var(--text2); margin-top: 3px; margin-bottom: 14px; }
+
+    /* 지방 종이 */
+    .paper-wrap {
+      background: #FFFEF5;
+      border: 1px solid #CDB96A;
+      border-radius: 8px;
+      padding: 22px 20px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 28px;
+      min-height: 170px;
+    }
+    .paper-col {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      font-size: 19px; font-weight: 700;
+      color: #1a1a1a;
+      line-height: 1.75; letter-spacing: 3px;
+    }
+    .paper-col.red { color: var(--red); }
+
+    .jib-note {
+      background: var(--bg);
+      border-radius: 9px;
+      padding: 10px 13px;
+      margin-top: 10px;
+      font-size: 13px; color: var(--text); line-height: 1.75;
+    }
+    .jib-note strong { color: var(--red); font-weight: 800; }
+
+    .jib-guide {
+      background: var(--white);
+      border-radius: 13px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .jib-guide h4 {
+      font-size: 15px; font-weight: 800; color: var(--red);
+      margin-bottom: 10px;
+      padding-left: 9px; border-left: 3px solid var(--red);
+    }
+    .jib-guide ul { list-style: none; }
+    .jib-guide li {
+      font-size: 13px; color: var(--text);
+      line-height: 1.75; padding: 3px 0 3px 16px;
+      position: relative;
+    }
+    .jib-guide li::before {
+      content: '·'; position: absolute; left: 5px;
+      color: var(--red); font-weight: 800;
+    }
+    .jib-guide li strong { color: var(--red); }
+  </style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header class="app-header">
+  <div>
+    <h1>🏮 울산 경상도 제사 가이드</h1>
+    <p>경상도 전통 · 모바일 실용 가이드</p>
+  </div>
+</header>
+
+
+<!-- ═══════════════════════════ SECTION 1 · 배치도 ════════════════════════════ -->
+<section class="section active" id="sec-table">
+  <div class="sec-head">
+    <h2>제사상 배치도</h2>
+    <p>음식을 터치하면 설명이 표시됩니다.</p>
+  </div>
+
+  <div class="compass-row">
+    <span class="compass-pill">← 서(西)</span>
+    <span class="compass-mid">제관 기준</span>
+    <span class="compass-pill">동(東) →</span>
+  </div>
+
+  <div class="altar-bar">🪔 신위(神位) · 북쪽</div>
+  <div class="table-body">
+
+    <!-- 1열 (신위 바로 앞) -->
+    <div class="table-row-wrap">
+      <span class="row-badge">1열 (신위 앞) · 서쪽 → 동쪽</span>
+      <div class="food-row">
+        <button class="food-btn" data-id="tteok">
+          <span class="f-emoji">🍡</span><span class="f-name">떡</span>
+        </button>
+        <button class="food-btn" data-id="me">
+          <span class="f-emoji">🍚</span><span class="f-name">메(밥)</span>
+        </button>
+        <button class="food-btn" data-id="gaeng">
+          <span class="f-emoji">🥣</span><span class="f-name">갱(국)</span>
+        </button>
+        <button class="food-btn special" data-id="jeok-seafood">
+          <span class="f-emoji">🐟</span><span class="f-name">어적</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 2열 · 전류 -->
+    <div class="table-row-wrap">
+      <span class="row-badge">2열 · 전류 (서쪽 → 동쪽)</span>
+      <div class="food-row">
+        <button class="food-btn" data-id="jeon-dong">
+          <span class="f-emoji">🍢</span><span class="f-name">동그랑땡</span>
+        </button>
+        <button class="food-btn" data-id="jeon-dongtae">
+          <span class="f-emoji">🐡</span><span class="f-name">동태전</span>
+        </button>
+        <button class="food-btn" data-id="jeon-dubu">
+          <span class="f-emoji">🟨</span><span class="f-name">두부전</span>
+        </button>
+        <button class="food-btn" data-id="jeon-gamjagoguma">
+          <span class="f-emoji">🥔</span><span class="f-name">감자·고구마전</span>
+        </button>
+        <button class="food-btn" data-id="jeon-sogogi">
+          <span class="f-emoji">🥩</span><span class="f-name">소고기전</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 3열 · 나물·반찬·포 -->
+    <div class="table-row-wrap">
+      <span class="row-badge">3열 · 나물·반찬·포 (서쪽 → 동쪽)</span>
+      <div class="food-row">
+        <button class="food-btn" data-id="jeon-pa">
+          <span class="f-emoji">🌿</span><span class="f-name">파전</span>
+        </button>
+        <button class="food-btn" data-id="boiledegg">
+          <span class="f-emoji">🥚</span><span class="f-name">삶은계란</span>
+        </button>
+        <button class="food-btn" data-id="namul">
+          <span class="f-emoji">🥬</span><span class="f-name">삼색나물</span>
+        </button>
+        <button class="food-btn" data-id="mulkimchi">
+          <span class="f-emoji">🥒</span><span class="f-name">물김치</span>
+        </button>
+        <button class="food-btn special" data-id="po">
+          <span class="f-emoji">🐠</span><span class="f-name">포</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 4열 (제주 앞) · 과일류 -->
+    <div class="table-row-wrap">
+      <span class="row-badge">4열 (제주 앞) · 과일류 (서쪽 → 동쪽)</span>
+      <div class="food-row multi">
+        <button class="food-btn" data-id="jujube">
+          <span class="f-emoji">🔴</span><span class="f-name">대추</span>
+        </button>
+        <button class="food-btn" data-id="chestnut">
+          <span class="f-emoji">🌰</span><span class="f-name">밤</span>
+        </button>
+        <button class="food-btn" data-id="persimmon">
+          <span class="f-emoji">🟠</span><span class="f-name">곶감</span>
+        </button>
+        <button class="food-btn" data-id="pear">
+          <span class="f-emoji">🍐</span><span class="f-name">배</span>
+        </button>
+        <button class="food-btn" data-id="apple">
+          <span class="f-emoji">🍎</span><span class="f-name">사과</span>
+        </button>
+        <button class="food-btn" data-id="watermelon">
+          <span class="f-emoji">🍉</span><span class="f-name">수박</span>
+        </button>
+        <button class="food-btn" data-id="grape">
+          <span class="f-emoji">🍇</span><span class="f-name">포도</span>
+        </button>
+        <button class="food-btn" data-id="banana">
+          <span class="f-emoji">🍌</span><span class="f-name">바나나</span>
+        </button>
+      </div>
+    </div>
+
+  </div><!-- /table-body -->
+
+  <div class="person-bar">👤 제주(祭主) · 남쪽</div>
+
+  <!-- 음식 설명 팝업 -->
+  <div class="food-popup" id="food-popup">
+    <div class="fp-tag"  id="fp-tag">—</div>
+    <div class="fp-name" id="fp-name">—</div>
+    <p   class="fp-desc" id="fp-desc">—</p>
+  </div>
+
+  <!-- 배치 원칙 -->
+  <div class="rules-wrap">
+    <div class="rules-title">울산 경상도 배치 원칙</div>
+    <div class="rule-box">
+      <h4>어동육서 (魚東肉西)</h4>
+      <p>1열에서 어적(조기·돔베기·전복)은 동쪽(오른쪽) 끝에 놓습니다. 떡→메→갱→어적 순으로 서쪽부터 놓습니다.</p>
+    </div>
+    <div class="rule-box">
+      <h4>두동미서 (頭東尾西)</h4>
+      <p>생선(조기)은 머리가 동쪽, 꼬리가 서쪽을 향하게 놓습니다.</p>
+    </div>
+    <div class="rule-box">
+      <h4>과일 순서 · 울산 기준</h4>
+      <p>서쪽부터 대추→밤→곶감→배→사과→수박→포도→바나나 순. 기일 계절에 따라 달라집니다.</p>
+    </div>
+    <div class="rule-box hl">
+      <h4>🦈🌊 울산·경상도 어적 특색</h4>
+      <p>조기·돔베기(상어)·전복을 어적으로 함께 올립니다. 해안도시 울산의 특색으로, 내륙 지방과 달리 해산물이 풍부하게 올라옵니다.</p>
+    </div>
+    <div class="rule-box">
+      <h4>홍동백서 (紅東白西)</h4>
+      <p>붉은 과일은 동쪽(오른쪽), 흰 과일은 서쪽(왼쪽)에 놓습니다. 사과·수박 등 붉은 과일이 동쪽, 배·밤 등 흰 과일이 서쪽에 배치됩니다.</p>
+    </div>
+    <div class="rule-box">
+      <h4>조율이시 (棗栗梨柿)</h4>
+      <p>과일 기본 순서: 왼쪽(서쪽)부터 대추→밤→배→감 순으로 놓습니다. 棗(대추 조)·栗(밤 율)·梨(배 이)·柿(감 시).</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════ SECTION 2 · 제사 순서 ════════════════════════════ -->
+<section class="section" id="sec-steps">
+  <div class="sec-head">
+    <h2>제사 순서</h2>
+    <p>터치해서 방법을 확인하고, 완료하며 따라가세요.</p>
+  </div>
+
+  <div class="prog-bar-card">
+    <span class="prog-count" id="prog-count">0 / 9</span>
+    <div class="prog-bg"><div class="prog-fill" id="prog-fill"></div></div>
+    <button class="reset-btn" id="reset-btn">↺ 초기화</button>
+  </div>
+
+  <div class="done-banner" id="done-banner">
+    <h3>🙏 제사가 끝났습니다</h3>
+    <p>조상님께 정성을 다하셨습니다.</p>
+  </div>
+
+  <div class="step-list" id="step-list"></div>
+</section>
+
+
+<!-- ═══════════════════════════ SECTION 3 · 지방 쓰기 ════════════════════════════ -->
+<section class="section" id="sec-jibang">
+  <div class="sec-head">
+    <h2>지방 쓰는 법</h2>
+    <p>관계를 선택하면 지방 예시를 보여드립니다.</p>
+  </div>
+
+  <div class="rel-tabs">
+    <button class="rel-tab active" data-jib="father">아버지</button>
+    <button class="rel-tab"        data-jib="mother">어머니</button>
+    <button class="rel-tab"        data-jib="gfather">할아버지</button>
+    <button class="rel-tab"        data-jib="gmother">할머니</button>
+    <button class="rel-tab"        data-jib="couple">부부 합설</button>
+  </div>
+
+  <!-- 아버지 -->
+  <div class="jib-content active" id="jib-father">
+    <div class="jib-card">
+      <h3>아버지 지방</h3>
+      <div class="jib-subtitle">현고(顯考) — 돌아가신 아버지</div>
+      <div class="paper-wrap">
+        <div class="paper-col red">顯考學生府君神位</div>
+      </div>
+      <div class="jib-note">
+        <strong>읽는 법:</strong> 현고학생부군신위<br>
+        <strong>顯考</strong> = 돌아가신 아버지 &nbsp;·&nbsp; <strong>學生</strong> = 벼슬 없는 남자<br>
+        <strong>府君</strong> = 남성 존칭 &nbsp;·&nbsp; <strong>神位</strong> = 신령의 자리
+      </div>
+    </div>
+  </div>
+
+  <!-- 어머니 -->
+  <div class="jib-content" id="jib-mother">
+    <div class="jib-card">
+      <h3>어머니 지방</h3>
+      <div class="jib-subtitle">현비(顯妣) — 돌아가신 어머니</div>
+      <div class="paper-wrap">
+        <div class="paper-col red">顯妣孺人金海金氏神位</div>
+      </div>
+      <div class="jib-note">
+        <strong>읽는 법:</strong> 현비유인 ○○○씨 신위<br>
+        <strong>顯妣</strong> = 돌아가신 어머니 &nbsp;·&nbsp; <strong>孺人</strong> = 벼슬 없는 여자<br>
+        <strong>金海金氏</strong> 자리에 어머니의 본관+성씨를 씁니다<br>
+        예: 밀양박씨 → 密陽朴氏 / 경주이씨 → 慶州李氏
+      </div>
+    </div>
+  </div>
+
+  <!-- 할아버지 -->
+  <div class="jib-content" id="jib-gfather">
+    <div class="jib-card">
+      <h3>할아버지 지방</h3>
+      <div class="jib-subtitle">현조고(顯祖考) — 돌아가신 할아버지</div>
+      <div class="paper-wrap">
+        <div class="paper-col red">顯祖考學生府君神位</div>
+      </div>
+      <div class="jib-note">
+        <strong>읽는 법:</strong> 현조고학생부군신위<br>
+        <strong>顯祖考</strong> = 돌아가신 할아버지<br>
+        증조부 → <strong>顯曾祖考</strong> &nbsp;·&nbsp; 고조부 → <strong>顯高祖考</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- 할머니 -->
+  <div class="jib-content" id="jib-gmother">
+    <div class="jib-card">
+      <h3>할머니 지방</h3>
+      <div class="jib-subtitle">현조비(顯祖妣) — 돌아가신 할머니</div>
+      <div class="paper-wrap">
+        <div class="paper-col red">顯祖妣孺人密陽朴氏神位</div>
+      </div>
+      <div class="jib-note">
+        <strong>읽는 법:</strong> 현조비유인 ○○○씨 신위<br>
+        <strong>顯祖妣</strong> = 돌아가신 할머니<br>
+        <strong>密陽朴氏</strong> 자리에 할머니의 본관+성씨를 씁니다<br>
+        증조모 → <strong>顯曾祖妣</strong> &nbsp;·&nbsp; 고조모 → <strong>顯高祖妣</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- 부부 합설 -->
+  <div class="jib-content" id="jib-couple">
+    <div class="jib-card">
+      <h3>부부 합설 지방</h3>
+      <div class="jib-subtitle">부모를 함께 모실 때 — 동쪽(오른쪽)이 아버지, 서쪽(왼쪽)이 어머니</div>
+      <!-- 어머니(서/좌) 먼저, 아버지(동/우) 나중 — flex 순서상 좌→우 -->
+      <div class="paper-wrap" style="gap: 36px;">
+        <div class="paper-col red">顯妣孺人金海金氏神位</div>
+        <div class="paper-col red">顯考學生府君神位</div>
+      </div>
+      <div class="jib-note">
+        · 아버지 지방은 오른쪽(동쪽), 어머니는 왼쪽(서쪽)에 세웁니다<br>
+        · 지방 2장을 나란히 쓰거나 한 장에 두 줄로 쓰기도 합니다
+      </div>
+    </div>
+  </div>
+
+  <!-- 공통 안내 -->
+  <div class="jib-guide">
+    <h4>📝 지방 쓰는 방법</h4>
+    <ul>
+      <li>한지(백지)를 가로 6cm × 세로 22cm 로 자릅니다</li>
+      <li>붓 또는 검정 사인펜으로 세로(위→아래)로 씁니다</li>
+      <li>제사 당일 제사상 앞 지방함(지방틀)에 세웁니다</li>
+      <li>제사가 끝난 후 향불에 소각합니다</li>
+      <li>경상도에서는 향로 뒤 벽에 붙이거나 지방함에 세웁니다</li>
+    </ul>
+  </div>
+
+  <div class="jib-guide">
+    <h4>🔤 한자 빠른 참고</h4>
+    <ul>
+      <li><strong>顯</strong>(현) 돌아가신 분 · <strong>考</strong>(고) 아버지 · <strong>妣</strong>(비) 어머니</li>
+      <li><strong>祖</strong>(조) 조부모 · <strong>曾祖</strong>(증조) 증조 · <strong>高祖</strong>(고조) 고조</li>
+      <li><strong>學生</strong>(학생) 벼슬 없는 남자 · <strong>孺人</strong>(유인) 벼슬 없는 여자</li>
+      <li><strong>府君</strong>(부군) 남성 존칭 · <strong>氏</strong>(씨) 여성 성씨 뒤에 씀</li>
+      <li><strong>神位</strong>(신위) 항상 마지막에 씁니다</li>
+    </ul>
+  </div>
+</section>
+
+
+<!-- ── TAB BAR ── -->
+<nav class="tab-bar">
+  <button class="tab active" data-sec="table">
+    <span class="tab-icon">🍽️</span>
+    <span class="tab-label">배치도</span>
+  </button>
+  <button class="tab" data-sec="steps">
+    <span class="tab-icon">📋</span>
+    <span class="tab-label">제사 순서</span>
+  </button>
+  <button class="tab" data-sec="jibang">
+    <span class="tab-icon">📜</span>
+    <span class="tab-label">지방 쓰기</span>
+  </button>
+</nav>
+
+
+<script>
+'use strict';
+
+/* ── TAB NAVIGATION ── */
+const tabs = document.querySelectorAll('.tab');
+const secs = {
+  table:  document.getElementById('sec-table'),
+  steps:  document.getElementById('sec-steps'),
+  jibang: document.getElementById('sec-jibang'),
+};
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    const id = tab.dataset.sec;
+    tabs.forEach(t => t.classList.remove('active'));
+    Object.values(secs).forEach(s => s.classList.remove('active'));
+    tab.classList.add('active');
+    secs[id].classList.add('active');
+    window.scrollTo({ top: 0 });
+  });
+});
+
+
+/* ── FOOD DATA ── */
+const FOOD = {
+  /* 1열 */
+  tteok:          { tag: '1열', name: '떡',             desc: '1~3종의 떡을 올립니다. 추석에는 송편, 기제사에는 술떡(백설기·찐 술떡) 계열을 주로 씁니다. 인절미·시루떡도 올립니다. 가장 서쪽에 놓습니다.' },
+  me:             { tag: '1열', name: '메 (밥)',         desc: '흰쌀밥을 지어 뚜껑을 덮어 올립니다. 헌다(獻茶) 때 뚜껑을 열고 숟가락을 꽂습니다.' },
+  gaeng:          { tag: '1열', name: '갱 (국)',         desc: '맑은 국입니다. 미역국이나 다시마국을 주로 씁니다. 메(밥) 오른쪽에 놓습니다.' },
+  'jeok-seafood': { tag: '1열 · 🦈🌊 경상도·울산 특색', name: '어적 (조기·돔베기·전복)', desc: '울산 제사상 1열 동쪽 끝에 올리는 어적입니다.\n\n• 조기 — 제사상의 대표 생선. 머리가 동쪽을 향하게 놓습니다(두동미서).\n• 돔베기(상어고기) — 경상도 제사의 상징. 소금에 절인 상어를 구이·찜으로 올립니다.\n• 전복 — 울산 앞바다 전복은 전국 최고 품질. 찜이나 구이로 올립니다.' },
+  /* 2~3열 */
+  'jeon-dong':        { tag: '2열 · 전류', name: '동그랑땡',         desc: '다진 고기와 두부를 섞어 동글납작하게 빚어 지진 전입니다. 경상도 제사상에서 빠지지 않는 기본 전입니다.' },
+  'jeon-dongtae':     { tag: '2열 · 전류', name: '동태전',           desc: '동태(명태)를 얇게 포 떠서 달걀 물을 입혀 지진 생선전입니다.' },
+  'jeon-dubu':        { tag: '2열 · 전류', name: '두부전',           desc: '두부를 납작하게 썰어 달걀 물을 입혀 지진 전입니다.' },
+  'jeon-gamjagoguma': { tag: '2열 · 전류', name: '감자·고구마전',    desc: '감자를 갈아 부친 감자전과, 고구마를 얇게 썰어 달걀 물을 입혀 지진 고구마전입니다. 경상도 제사상에서 자주 올리는 전입니다.' },
+  'jeon-sogogi':      { tag: '2열 · 전류', name: '소고기전',          desc: '소고기를 얇게 썰어 달걀 물을 입혀 지진 전입니다. 경상도 제사상에서 육전으로 올리는 전입니다.' },
+  'jeon-pa':          { tag: '3열 · 전류', name: '파전',              desc: '파를 이용해 부친 전입니다. 경상도에서는 굵은 대파를 통째로 넣어 부치기도 합니다.' },
+  boiledegg:          { tag: '3열', name: '삶은계란',                 desc: '완숙으로 삶아 껍질을 깐 계란을 올립니다. 경상도 제사상에서 자주 올라오는 제수입니다.' },
+  namul:              { tag: '3열', name: '삼색나물',                 desc: '흰색·검정색·녹색 세 가지 나물을 올립니다. 도라지(白), 고사리(黑), 시금치·미나리(綠)를 주로 씁니다.' },
+  mulkimchi:          { tag: '3열', name: '물김치',                   desc: '붉은 김치 대신 맑은 물김치를 올립니다. 경상도에서는 나박김치 형태의 물김치를 주로 씁니다.' },
+  po:                 { tag: '3열 · 포류 · 🌊 울산 특색', name: '포 (황태포·마른오징어)', desc: '제사상 포(脯) 자리에 올리는 건어물입니다.\n\n• 황태포 — 황태덕을 넓게 펼쳐 말린 포입니다.\n• 마른오징어 — 울산 동해안산 오징어를 말린 포입니다.\n\n두 가지를 함께 올리거나 한 가지만 올리기도 합니다.' },
+  /* 4열 */
+  jujube:       { tag: '4열 · 과일 ①', name: '대추',   desc: '씨가 하나로 자손 번영을 상징합니다. 조율이시의 첫 번째. 씻어서 그대로 올립니다. 가장 서쪽에 놓습니다.' },
+  chestnut:     { tag: '4열 · 과일 ②', name: '밤',     desc: '껍질을 까서 올립니다. 자손 번성을 뜻합니다.' },
+  persimmon:    { tag: '4열 · 과일 ③', name: '곶감',   desc: '말린 감(곶감)을 올립니다. 경상도에서는 생감보다 곶감을 선호합니다.' },
+  pear:         { tag: '4열 · 과일 ④', name: '배',     desc: '껍질을 깎아 올립니다.' },
+  apple:        { tag: '4열 · 과일 ⑤', name: '사과',   desc: '껍질을 깎아 올립니다.' },
+  watermelon:   { tag: '4열 · 과일 ⑥', name: '수박',   desc: '기일이 여름이면 수박을 올립니다. 잘라서 접시에 담아 올립니다.' },
+  grape:        { tag: '4열 · 과일 ⑦', name: '포도',   desc: '송이째 올리거나 접시에 담아 올립니다.' },
+  banana:       { tag: '4열 · 과일 ⑧', name: '바나나', desc: '껍질을 벗기지 않고 송이째 올립니다. 현대 울산 제사상에 자주 오르는 과일입니다. 가장 동쪽에 놓습니다.' },
+};
+
+let litFood = null;
+document.querySelectorAll('.food-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const id = btn.dataset.id;
+    const d  = FOOD[id];
+    if (!d) return;
+
+    if (litFood === id) {                                     // 두 번 탭 → 닫기
+      btn.classList.remove('lit');
+      document.getElementById('food-popup').classList.remove('show');
+      litFood = null;
+      return;
+    }
+    document.querySelectorAll('.food-btn').forEach(b => b.classList.remove('lit'));
+    btn.classList.add('lit');
+    litFood = id;
+
+    document.getElementById('fp-tag').textContent  = d.tag;
+    document.getElementById('fp-name').textContent = d.name;
+    document.getElementById('fp-desc').textContent = d.desc;
+
+    const popup = document.getElementById('food-popup');
+    popup.classList.remove('show');
+    void popup.offsetWidth;                                   // reflow → animation restart
+    popup.classList.add('show');
+    setTimeout(() => popup.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
+  });
+});
+
+
+/* ── STEP DATA ── */
+const STEPS = [
+  {
+    ko: '제사 준비',
+    sub: '상 차리기 · 지방 붙이기',
+    desc: '제사상을 배치도 순서에 맞게 차리고, 지방을 써서 지방함에 붙입니다.',
+    how: '배치도 순서에 맞게 음식을 올립니다.\n향로·촛대는 상 앞에, 술잔을 준비합니다.\n지방을 써서 지방함에 세웁니다.'
+  },
+  {
+    ko: '강신 (降神)',
+    sub: '降神 · 제주가 향 피우고 술 따르기',
+    desc: '조상신이 내려오시도록 제주가 향을 피우고 술을 따릅니다.',
+    how: '① 제주(祭主)가 향을 피웁니다\n② 제주가 술잔에 술을 따라 상에 올립니다\n③ 제주 혼자 절 2번'
+  },
+  {
+    ko: '헌작·참신',
+    sub: '제주부터 한 사람씩 술 따르고 절 2번',
+    desc: '제주를 시작으로 참석자가 한 명씩 술을 따르고 절을 올립니다.',
+    how: '① 제주가 먼저 술을 따르고 절 2번\n② 이후 참석자가 차례로 한 명씩 술을 따르고 절 2번\n③ 모든 참석자가 순서대로 진행합니다'
+  },
+  {
+    ko: '합문 (閤門)',
+    sub: '閤門 · 문 닫고 잠시 기다리기',
+    desc: '조상님이 식사하시도록 문을 닫고 잠시 자리를 비웁니다.',
+    how: '모두 뒤로 돌아서거나 방 밖으로 나갑니다\n→ 약 5~10분 기다립니다\n(아파트 등에서는 뒤돌아 서 있으면 됩니다)'
+  },
+  {
+    ko: '개문 (開門)',
+    sub: '開門 · 다시 들어가기',
+    desc: '헛기침 3번 후 자리로 돌아옵니다.',
+    how: '"어흠~" 헛기침 3번\n→ 문을 열고 다시 들어옵니다'
+  },
+  {
+    ko: '유식 (侑食)',
+    sub: '侑食 · 국 내리고 숭늉 올리기',
+    desc: '국을 내리고 숭늉을 올린 후, 밥을 말고 숟가락을 올립니다.',
+    how: '① 갱(국)을 내리고 숭늉 또는 맑은 물을 올립니다\n② 숟가락으로 밥을 숭늉에 말아 넣습니다\n③ 숟가락을 그릇 위에 올려 놓습니다'
+  },
+  {
+    ko: '사신 (辭神)',
+    sub: '辭神 · 모두 절 1번씩',
+    desc: '조상님을 배웅하며 모두 절을 한 번씩 올립니다.',
+    how: '모든 참석자가 절 1번씩 올립니다'
+  },
+  {
+    ko: '지방 태우기',
+    sub: '지방 소각',
+    desc: '제사가 끝났음을 알리며 지방을 향불에 태웁니다.',
+    how: '지방을 향불(또는 촛불)에 태웁니다\n→ 촛불을 끕니다'
+  },
+  {
+    ko: '철상·음복 (撤床·飮福)',
+    sub: '撤床 상 치우기 · 飮福 복 나눔',
+    desc: '제사상을 치우고, 제사 음식을 가족이 함께 나눠 먹습니다.',
+    how: '제사상을 치웁니다\n→ 가족이 둘러앉아 제사 음식과 술을 나눕니다\n→ 이웃·친지와 나눠 먹으면 더욱 좋습니다'
+  },
+];
+
+const done = new Set();
+
+function renderSteps() {
+  const list = document.getElementById('step-list');
+  list.innerHTML = STEPS.map((s, i) => {
+    const isDone = done.has(i);
+    return `
+<div class="step-card${isDone ? ' done' : ''}" id="sc-${i}">
+  <div class="step-head" data-idx="${i}">
+    <div class="step-num">${isDone ? '✓' : (i + 1)}</div>
+    <div class="step-texts">
+      <div class="step-ko">${s.ko}</div>
+      <div class="step-sub">${s.sub}</div>
+    </div>
+    <span class="step-arrow">▾</span>
+  </div>
+  <div class="step-body">
+    <div class="step-desc">${s.desc}</div>
+    <div class="how-box">
+      <strong>방법</strong>
+      <p>${s.how.replace(/\n/g, '<br>')}</p>
+    </div>
+    <button class="done-btn" data-idx="${i}">
+      ${isDone ? '↩ 완료 취소' : '✅  완료'}
+    </button>
+  </div>
+</div>`;
+  }).join('');
+
+  updateProgress();
+
+  // Step head toggle
+  list.querySelectorAll('.step-head').forEach(el => {
+    el.addEventListener('click', () => el.closest('.step-card').classList.toggle('expanded'));
+  });
+  // Done button
+  list.querySelectorAll('.done-btn').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const i = +btn.dataset.idx;
+      done.has(i) ? done.delete(i) : done.add(i);
+      renderSteps();
+      if (done.has(i)) openNext(i);
+    });
+  });
+}
+
+function openNext(i) {
+  const next = i + 1;
+  if (next >= STEPS.length) return;
+  setTimeout(() => {
+    const el = document.getElementById('sc-' + next);
+    if (el) {
+      el.classList.add('expanded');
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, 260);
+}
+
+function updateProgress() {
+  const total = STEPS.length, n = done.size;
+  document.getElementById('prog-count').textContent = `${n} / ${total}`;
+  document.getElementById('prog-fill').style.width  = `${(n / total) * 100}%`;
+  document.getElementById('done-banner').classList.toggle('show', n === total);
+}
+
+document.getElementById('reset-btn').addEventListener('click', () => {
+  done.clear();
+  renderSteps();
+});
+
+renderSteps();
+
+
+/* ── JIBANG TABS ── */
+document.querySelectorAll('.rel-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.rel-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.jib-content').forEach(c => c.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('jib-' + tab.dataset.jib).classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
